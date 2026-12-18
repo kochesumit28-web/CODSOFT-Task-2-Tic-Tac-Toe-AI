@@ -1,85 +1,51 @@
-# 🎮 Tic-Tac-Toe AI
+# CODSOFT_TASK2 - GridMind Tic-Tac-Toe AI
 
-An interactive Tic-Tac-Toe game featuring an AI opponent, developed using Python as part of the **CODSOFT Artificial Intelligence Internship**.
+GridMind is a responsive, browser-based Tic-Tac-Toe game. The human plays as **X** against **O**, an unbeatable opponent powered by the Minimax search algorithm.
 
-## 📖 Introduction
+## Features
 
-This project implements the classic Tic-Tac-Toe game with an intelligent computer opponent. Players can compete against the AI, which evaluates possible moves and selects strategic actions to improve its chances of winning.
+- Polished, responsive graphical user interface
+- Perfect-play Minimax AI that selects the best available move
+- Clear turn indicator and short thinking state
+- Winning-line highlight and round-result dialog
+- Live score tracking for the human, AI, and draws
+- Keyboard-accessible buttons and descriptive board labels
+- No installation, internet connection, or external library required
 
-The project demonstrates fundamental Artificial Intelligence concepts through game-playing algorithms and decision-making techniques.
+## Run the project
 
-## 🎯 Project Goals
+Open `index.html` in any modern browser. The game starts immediately.
 
-- Develop an interactive Tic-Tac-Toe application.
-- Implement an AI-based opponent.
-- Understand game-state evaluation and decision-making.
-- Explore search algorithms used in artificial intelligence.
-- Improve logical thinking through practical implementation.
-
-## 🌟 Key Features
-
-- Interactive 3×3 game board.
-- Human-versus-computer gameplay.
-- AI opponent that evaluates possible moves.
-- Automatic detection of winning combinations.
-- Draw detection when all cells are occupied.
-- Clear game-ending messages.
-
-## 🧠 AI Approach
-
-The AI uses the **Minimax algorithm** to evaluate possible game outcomes.
-
-The algorithm explores available moves and considers the opponent's possible responses to determine the most beneficial move.
-
-- Maximizes the AI's chances of winning.
-- Minimizes the opponent's chances of winning.
-- Evaluates possible game states before making decisions.
-
-## 🛠️ Technologies
-
-- Python 3
-- Game Logic and Algorithms
-- Minimax Algorithm
-- Terminal-based User Interface
-
-## ⚙️ Installation & Execution
-
-### 1. Clone the repository
+For development, you can also serve the folder locally:
 
 ```bash
-git clone https://github.com/kochesumit28-web/CODSOFT-Task-2-Tic-Tac-Toe-AI.git
+python -m http.server 8000
 ```
 
-### 2. Navigate to the project folder
+Then visit `http://localhost:8000`.
+
+## Test the AI logic
 
 ```bash
-cd CODSOFT-Task-2-Tic-Tac-Toe-AI
+node test_engine.js
 ```
 
-### 3. Run the application
+The tests verify win detection, draw detection, an immediate AI win, blocking a human win, and the optimal opening move.
 
-```bash
-python tictactoe.py
-```
+## How the AI works
 
-*Make sure the filename matches the actual Python file in the repository.*
+1. For every available square, the AI simulates placing an `O`.
+2. Minimax explores the human's and AI's possible future moves.
+3. A win scores positively for the AI; a human win scores negatively; a draw scores zero.
+4. The AI selects the move with the highest final score. Earlier wins are preferred and losses are delayed.
 
-## 📚 What I Learned
+Because Tic-Tac-Toe has a small, finite game tree, Minimax can search every possible outcome. With perfect play, GridMind cannot be beaten.
 
-Working on this project helped me understand:
+## Suggested video demo
 
-- The application of AI in game development.
-- The working principles of the Minimax algorithm.
-- Recursive problem-solving.
-- Game-state evaluation.
-- Building interactive applications using Python.
-
-## 👨‍💻 Internship Information
-
-**Organization:** CODSOFT  
-**Internship Domain:** Artificial Intelligence  
-**Project:** Task 2 – Tic-Tac-Toe AI
-
----
-
-**Developed by Sumit Koche** | CODSOFT AI Internship
+1. Open the page and introduce the interface.
+2. Explain that the player is X and GridMind is O.
+3. Show the AI's highlighted thinking state after a move.
+4. Demonstrate how it blocks a potential winning line.
+5. Show the result dialog and score counter.
+6. Briefly point out the `getBestMove()` and `minimax()` functions in `app.js`.

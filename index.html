@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A polished Tic-Tac-Toe game with an unbeatable Minimax AI opponent."
+    />
+    <title>GridMind - Tic-Tac-Toe AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> CodSoft AI Internship · Task 2</p>
+        <h1 id="page-title">Grid<span>Mind</span></h1>
+        <p class="subtitle">Take your best shot against an unbeatable Tic-Tac-Toe AI.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Tic-Tac-Toe game">
+        <aside class="game-card player-card player-card--human" aria-label="Your score">
+          <div class="symbol">X</div>
+          <div>
+            <p class="player-label">You</p>
+            <p class="player-detail">Human player</p>
+          </div>
+          <output class="score" id="human-score">0</output>
+        </aside>
+
+        <section class="board-panel">
+          <div class="status-row" aria-live="polite">
+            <span class="status-dot" id="status-dot"></span>
+            <p id="status-message">Your turn - choose a square</p>
+          </div>
+
+          <div class="board" id="board" aria-label="Tic-Tac-Toe board" role="grid">
+            <button class="cell" data-index="0" aria-label="Top left, empty" role="gridcell"></button>
+            <button class="cell" data-index="1" aria-label="Top center, empty" role="gridcell"></button>
+            <button class="cell" data-index="2" aria-label="Top right, empty" role="gridcell"></button>
+            <button class="cell" data-index="3" aria-label="Middle left, empty" role="gridcell"></button>
+            <button class="cell" data-index="4" aria-label="Center, empty" role="gridcell"></button>
+            <button class="cell" data-index="5" aria-label="Middle right, empty" role="gridcell"></button>
+            <button class="cell" data-index="6" aria-label="Bottom left, empty" role="gridcell"></button>
+            <button class="cell" data-index="7" aria-label="Bottom center, empty" role="gridcell"></button>
+            <button class="cell" data-index="8" aria-label="Bottom right, empty" role="gridcell"></button>
+          </div>
+
+          <div class="controls">
+            <button class="button button--secondary" id="reset-round" type="button">Reset round</button>
+            <button class="button button--primary" id="new-match" type="button">New match</button>
+          </div>
+        </section>
+
+        <aside class="game-card player-card player-card--ai" aria-label="AI score">
+          <div class="symbol">O</div>
+          <div>
+            <p class="player-label">GridMind</p>
+            <p class="player-detail">Minimax AI</p>
+          </div>
+          <output class="score" id="ai-score">0</output>
+        </aside>
+      </section>
+
+      <section class="info-strip" aria-label="Game information">
+        <div><span class="info-icon">◈</span><span>Perfect mode</span></div>
+        <div><span class="info-icon">⌘</span><span>Minimax algorithm</span></div>
+        <div><span class="info-icon">◎</span><span id="draw-count">0 draws</span></div>
+      </section>
+    </main>
+
+    <div class="result-modal" id="result-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="result-card">
+        <p class="modal-kicker">ROUND COMPLETE</p>
+        <h2 id="result-title">You win!</h2>
+        <p id="result-description"></p>
+        <button class="button button--primary" id="play-again" type="button">Play again</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
